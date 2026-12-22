@@ -15,7 +15,7 @@ This workshop covers the foundations: how to track and manage your code with Git
 ## Folder Structure
 
 ```
-git-gud-workshop/
+git_gud/
 ├── module-1-git-fundamentals/     # Version control, Git/GitHub, setup, VS Code
 ├── module-2-repository-basics/    # Fork, clone, init, status, staging
 ├── module-3-workflow-branches/    # Commit, push, pull, branching
@@ -160,8 +160,8 @@ Prefer SSH? Follow GitHub's [guide to connecting with SSH](https://docs.github.c
 2. Clone your fork:
 
 ```bash
-git clone https://github.com/<your-username>/git-gud-workshop.git
-cd git-gud-workshop
+git clone https://github.com/<your-username>/git_gud.git
+cd git_gud
 ```
 
 Replace `<your-username>` with your GitHub username. You'll do this properly in Module 2, but having it ready means you can follow along from the start.
