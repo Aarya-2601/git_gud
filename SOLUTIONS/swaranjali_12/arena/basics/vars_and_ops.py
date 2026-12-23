@@ -17,9 +17,9 @@ for i in range(n):
 
 # match the correct statements wrt bitwise operators
 
-print("AND operator:", " | ")
-print("OR operator:", " ^ ")
-print("XOR operator:", " & ")
+print("AND operator:", " & ")
+print("OR operator:", " | ")
+print("XOR operator:", " ^ ")
 
 
 

@@ -1,25 +1,43 @@
 # correct if else ladder to check if person is underage, normal citizen or senior citizen
 # [0,18) -> underage, [18,60) normal age, [60,inf) senior citizen
 # bonus, can you reduce ladder to a one liner?
-age = input("Enter age") # ahh yes age is str , definitely
+age = int(input("Enter age ")) # ahh yes age is str , definitely
 
-if age <= 0:
-    print("Lil bro")
-elif age > 100:
-    print("Pay up taxes, person")
-else:
-    print("U still good, unc?")
+print("invalid" if age<0 else "underage" if age<18 else "normal age" if age<60 else "senior citizen")
+
+# if age<0 :
+#     print("ivalid age")
+# elif age < 18 :
+#     print("underage")
+# elif age < 60 :
+#     print("normal age")
+# else:
+#     print("senior citizen")
+
+
 
 
 # complete the match
 
-day = input("Enter the day number") # dont forget to typecast to int
+day = int(input("Enter the day number ")) # dont forget to typecast to int
 
-print("Today is: ") # how can you avoid printing newline here?
+print("Today is: " , day) # how can you avoid printing newline here?
 
 match day:
     case 1:
         print("Monday")
+    case 2:
+        print("Tuesday")
+    case 3:
+        print("Wednesday")
+    case 4:
+        print("Thursday")
+    case 5:
+        print("Friday")
+    case 6:
+        print("Saturday")
+    case 7:
+        print("Sunday")
     # fill in the rest
     case _:
         print("Funday !") 
@@ -28,8 +46,8 @@ match day:
 
 try:
     print(1/0)
-except IndentationError: # ahh fix the syntax, also when u don't know the error what will u use?
-    print("what u tryna do bro")
+except Exception as e: # ahh fix the syntax, also when u don't know the error what will u use?
+    print("what u tryna do bro" , e)
 finally:
     print("So u done?")
 
