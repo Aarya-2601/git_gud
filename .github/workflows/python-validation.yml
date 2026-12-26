@@ -1,0 +1,46 @@
+name: Python validation
+
+on:
+  pull_request:
+    branches:
+      - main
+    types:
+      - opened
+      - synchronize
+      - reopened
+      - edited
+      - ready_for_review
+      - labeled
+      - unlabeled
+
+permissions:
+  contents: read
+
+jobs:
+  validate:
+    name: Validate pull request
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out pull request
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Load trusted validator
+        env:
+          BASE_SHA: ${{ github.event.pull_request.base.sha }}
+        run: |
+          if git cat-file -e "${BASE_SHA}:.github/scripts/validate_pr.py" 2>/dev/null; then
+            git show "${BASE_SHA}:.github/scripts/validate_pr.py" > "$RUNNER_TEMP/validate_pr.py"
+          else
+            cp .github/scripts/validate_pr.py "$RUNNER_TEMP/validate_pr.py"
+          fi
+
+      - name: Validate submission
+        run: python "$RUNNER_TEMP/validate_pr.py"
