@@ -1,52 +1,51 @@
 choice = 'y'
 
-while choice =='y' : # make 'Y' valid too
+while choice in ('y', 'Y'): # make 'Y' valid too
     try:
         # typecast the below 2 to a list
-        
-        numbers =input("Enter the input numbers separated by spaces: ")
-        operators = input("Enter operators between them: ")
+        numbers = [float(x) for x in input("Enter the input numbers separated by spaces: ").split()]
+        operators = input("Enter operators between them (space-separated): ").split()
 
         # check length matching
-
-        if len(numbers) != len(operators): # this seems odd... u might say it's ... off by one
-            print("What u doin fam ? ") # replace wiht better message :)
+        if len(numbers) - 1 != len(operators): # off-by-one check: N numbers need N-1 operators
+            print("Enter one fewer operator than the number of inputs.")
             continue
-        
-        flag = False # huh this seems inverted
-        for i in range(len(numbers)): # indexing range fix
-            a, b, op = numbers[i-1], numbers[i], operators[i]
+
+        result = numbers[0]
+        invalid_op = False
+
+        for i, op in enumerate(operators):
+            b = numbers[i + 1]
             # correct the ops
             match op:
                 case '+':
-                    c = a + b
+                    result += b
                 case '-':
-                    c = a * b
+                    result -= b
                 case '*':
-                    c = a / b
+                    result *= b
                 case '/':
-                    c = a % b
+                    result /= b
                 case '%':
-                    c = a - b
+                    result %= b
                 case '//':
-                    c = a ** b
+                    result //= b
                 case '**':
-                    c = a // b
+                    result **= b
                 case _:
-                    flag = True
-            if not flag:
-                print("Invalid ops vro")
-                break
+                    invalid_op = True
+                    print("Invalid ops vro")
+                    break
 
-            numbers[i-1] = c
-        if not flag:
+        if invalid_op:
             continue
-        print(f"Output: numbers[-1]")
-    except Exception:
-        print(f"Exception: ...") # print exception
+
+        print(f"Output: {result}")
+    except Exception as e:
+        print(f"Exception: {e}")
     finally:
         choice = input("Do you want to continue? [y/n] : ") # always ask before ending
 
-# can you make the code shorter and with improved answer? 
-# like handling any basic arithmetic equation (that may have brackets too) ?
-# u might wanna find a special function in python
+# Shorter version using eval() (handles brackets & precedence; only use on trusted input):
+expr = input("Enter arithmetic expression: ")
+print("Output:", eval(expr, {"__builtins__": {}}))

@@ -1,2 +1,2 @@
-# yayy
-"Hello World"(print)
+# hmm why this???
+print("Hello World")
