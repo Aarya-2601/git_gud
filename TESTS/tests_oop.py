@@ -40,6 +40,7 @@ inheritance = subprocess.run(
     capture_output=True, 
     text=True
 )
+
 inheritanceo = inheritance.stdout
 inheritancee = inheritance.stderr
 
